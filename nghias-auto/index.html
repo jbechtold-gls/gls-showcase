@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,500;8..144,700&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap">
 <style>
-/* GLS client showcase screen (template v2, 2026-11-04). Built by automations/showcase.py from config/showcase/<job>.json.
+/* GLS client showcase screen (template v3, 2026-12-15: mostly the client, plain words instead of kW and kWh, one GLS slide). Built by automations/showcase.py from config/showcase/<job>.json.
    One 16:9 TV stage, slides crossfade full-bleed; GLS logo chip rides on solar + photo slides. Single dark look on purpose (TV in a bright waiting room). */
 :root{
   --bg:#0b1628;          /* night navy, page behind the stage */
@@ -47,10 +47,10 @@ h2{font-size:6.6cqh}
 .unit{font-size:.36em;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:.2em}
 .sub{font-size:2.9cqh;color:var(--muted);line-height:1.35;max-width:62cqw}
 /* logo chip (navy logo needs a light ground) */
-.chip{position:absolute;right:3.2cqw;bottom:4cqh;background:#fff;border-radius:1.4cqh;padding:1.2cqh 1.6cqh;
+.chip{position:absolute;right:3.2cqw;bottom:3.4cqh;background:#fff;border-radius:1.2cqh;padding:.9cqh 1.2cqh;
   display:flex;align-items:center;gap:1.2cqh;box-shadow:0 .8cqh 2.4cqh rgba(0,0,0,.35)}
-.chip img{height:6cqh;width:auto;display:block}
-.chip span{font:600 1.7cqh/1.2 var(--body);color:#172f56}
+.chip img{height:3.8cqh;width:auto;display:block}
+.chip span{font:600 1.4cqh/1.2 var(--body);color:#172f56}
 .demo{position:absolute;left:3.2cqw;bottom:4cqh;font:600 1.6cqh/1 var(--body);color:var(--muted);
   border:1px solid rgba(169,184,204,.4);border-radius:99px;padding:.8cqh 1.4cqh}
 /* title */
@@ -72,22 +72,24 @@ h2{font-size:6.6cqh}
 @media (prefers-reduced-motion:reduce){.dot{animation:none}}
 .upd{position:absolute;left:5cqw;bottom:4cqh;font:400 1.7cqh/1 var(--body);color:var(--muted)}
 /* savings */
-.money{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;margin-top:5cqh}
-.money .stat b{font-size:9cqh}
+.money{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3cqw;margin-top:9cqh}
+.money .stat{padding:4.4cqh 3.4cqh}
+.money .stat b{font-size:11cqh}
+.money .stat small{font-size:2.8cqh;display:block;margin-top:1.4cqh}
 .money .stat.hero{background:var(--lake)}
 .money .stat.hero small{color:#e6f0fa}
 /* facts */
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:3cqh 4cqw;margin-top:5cqh}
-.fact{display:flex;gap:2cqw;align-items:baseline}
-.fact b{font:800 6.4cqh/1 var(--body);color:var(--sky);min-width:20cqw;font-variant-numeric:tabular-nums}
-.fact span{font-size:2.8cqh;line-height:1.3}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:3cqh 3cqw;margin-top:4cqh;flex:1}
+.fact{background:var(--panel);border-radius:1.6cqh;padding:3cqh 3.4cqh;display:flex;flex-direction:column;justify-content:center;gap:1.6cqh}
+.fact b{font:800 10cqh/1 var(--body);color:var(--note);font-variant-numeric:tabular-nums}
+.fact span{font-size:3.2cqh;line-height:1.3}
 /* photo: landscape fills the screen; portrait sits on a blurred copy of itself */
 .s-photo{padding:0}
 .s-photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .s-photo > img.bg{filter:blur(4cqh) brightness(.55);transform:scale(1.1)}
 .s-photo > img.fit{object-fit:contain}
-.s-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:10cqh 4cqw 4.5cqh;
-  background:linear-gradient(transparent,rgba(8,16,30,.88));font:700 4.4cqh/1.15 var(--display);max-width:70cqw}
+.s-photo .cap{text-wrap:balance;position:absolute;left:0;right:0;bottom:0;padding:10cqh 4cqw 4.5cqh;
+  background:linear-gradient(transparent,rgba(8,16,30,.88));font:700 4.4cqh/1.15 var(--display);padding-right:26cqw}
 /* jokes */
 .s-jokes{background:repeating-linear-gradient(0deg,#eef0f2 0 2px,#e4e7ea 2px 4px);color:var(--noteink)}
 .s-jokes .eyebrow{color:#3a4a60}
@@ -100,11 +102,11 @@ h2{font-size:6.6cqh}
 .note small{display:block;font:600 1.7cqh/1 var(--body);margin-top:2cqh;opacity:.65}
 .note .ok{position:absolute;top:1.2cqh;right:1.2cqh;font:700 1.5cqh/1 var(--body);background:#b42318;color:#fff;padding:.5cqh .9cqh;border-radius:99px}
 /* prices */
-.menu{margin-top:4cqh;display:grid;gap:0;max-width:78cqw}
-.row{display:flex;align-items:baseline;gap:2cqw;padding:2.2cqh 0;border-bottom:1px solid rgba(169,184,204,.25);font-size:4cqh}
+.menu{margin-top:5cqh;display:grid;gap:0;max-width:90cqw}
+.row{display:flex;align-items:baseline;gap:2cqw;padding:3cqh 0;border-bottom:1px solid rgba(169,184,204,.25);font-size:5cqh}
 .row .lead{flex:1;border-bottom:.3cqh dotted rgba(169,184,204,.45);transform:translateY(-1cqh)}
-.row b{font:800 4.6cqh/1 var(--body);font-variant-numeric:tabular-nums}
-.row em{font-style:normal;font-size:2.2cqh;color:var(--muted);margin-left:1cqw}
+.row b{font:800 5.8cqh/1 var(--body);font-variant-numeric:tabular-nums}
+.row em{font-style:normal;font-size:2.8cqh;color:var(--muted);margin-left:1cqw}
 /* gls */
 .s-gls{display:grid;grid-template-columns:1fr auto;gap:5cqw;align-items:center;background:#f4f7fb;color:#172f56}
 .s-gls .eyebrow{color:var(--lake)}
@@ -113,8 +115,68 @@ h2{font-size:6.6cqh}
 .contact{margin-top:4cqh;display:grid;gap:1.6cqh;font:600 3.6cqh/1.2 var(--body)}
 .contact span{color:#3e5878;font-weight:400;font-size:2.4cqh;display:block}
 .qrbox{background:#fff;padding:2.6cqh;border-radius:2cqh;box-shadow:0 1cqh 3cqh rgba(23,47,86,.18);text-align:center}
-.qrbox #qr img,.qrbox #qr canvas{width:38cqh!important;height:38cqh!important;display:block}
+.qrbox .qr img,.qrbox .qr canvas{width:38cqh!important;height:38cqh!important;display:block}
+.qrbox .qr{display:flex;justify-content:center}
 .qrbox p{margin:1.6cqh 0 0;font:600 2.2cqh/1 var(--body)}
+/* v3 (2026-12-15) */
+.eyebrow + h1,.eyebrow + h2{margin-top:1.8cqh}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.s-title.pic{padding-right:44cqw;background:var(--stage)}
+.s-title.pic h1{font-size:9.4cqh;max-width:none}
+.s-title.pic .tag{font-size:3.9cqh;max-width:none}
+.s-title .who{position:absolute;top:0;right:0;bottom:0;width:41cqw;overflow:hidden}
+.s-title .who img{width:100%;height:100%;object-fit:cover;display:block}
+.s-title .who::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--stage),transparent 26%)}
+.bignum{font:800 17cqh/1 var(--body);color:var(--note);font-variant-numeric:tabular-nums;margin-top:2.4cqh;letter-spacing:-.01em}
+.bignum small{display:block;font:600 4.6cqh/1.15 var(--body);color:var(--ink);letter-spacing:0;margin-top:1.2cqh}
+.needok{position:absolute;top:2.2cqh;left:3.2cqw;z-index:3;font:700 1.6cqh/1 var(--body);background:#b42318;color:#fff;padding:.7cqh 1.2cqh;border-radius:99px}
+.plain .stat b{font-size:5.6cqh;line-height:1.05}
+.stat small{text-wrap:balance}
+.plain .stat small{font-size:2.5cqh;line-height:1.3;display:block;margin-top:.6cqh}
+.share{display:grid;grid-template-columns:auto 1fr;gap:6cqw;align-items:center;flex:1;margin-top:1cqh}
+.ring{position:relative;width:52cqh;height:52cqh}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .trk{stroke:rgba(169,184,204,.2)}
+.ring .val{stroke:var(--note);stroke-linecap:round}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring b{font:800 14cqh/1 var(--body);font-variant-numeric:tabular-nums}
+.ring span{font-size:2.5cqh;color:var(--muted);margin-top:1cqh;max-width:30cqh;line-height:1.25}
+.road{position:relative;height:17cqh;margin-top:4cqh;max-width:88cqw}
+.road .strip{position:absolute;left:0;right:0;bottom:0;height:4.4cqh;border-radius:99px;background:#0b1628}
+.road .strip::after{content:"";position:absolute;left:2cqw;right:2cqw;top:50%;border-top:.5cqh dashed rgba(255,243,163,.65);transform:translateY(-50%)}
+.road svg{position:absolute;bottom:2.2cqh;height:13cqh;width:auto;transform:translateX(-50%)}
+.roadends{display:flex;justify-content:space-between;max-width:88cqw;font-size:2.4cqh;color:var(--muted);margin-top:1.2cqh}
+.s-trivia{justify-content:center;background:radial-gradient(110cqh 80cqh at 12% 100%,rgba(62,120,178,.5),transparent 60%),var(--stage)}
+.s-trivia h2{font-size:7.6cqh;max-width:84cqw;margin-top:2cqh;line-height:1.12}
+.s-trivia .ans{margin-top:5cqh;background:var(--note);color:var(--noteink);font:400 5.4cqh/1.2 var(--hand);padding:3.4cqh 3.6cqh;
+  max-width:76cqw;align-self:flex-start;transform:rotate(-1.2deg);box-shadow:0 1cqh 2.4cqh rgba(0,0,0,.35);animation:reveal .6s ease 6s both}
+.s-trivia .wait{position:absolute;bottom:4.4cqh;left:5cqw;font-size:2.4cqh;color:var(--muted);animation:gone .4s ease 6s both}
+@keyframes reveal{from{opacity:0;transform:rotate(-1.2deg) translateY(2cqh)}to{opacity:1;transform:rotate(-1.2deg)}}
+@keyframes gone{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.s-trivia .ans,.s-trivia .wait{animation-duration:.01s}}
+.s-quote{padding:0;display:grid;grid-template-columns:38cqw 1fr}
+.s-quote .pic{overflow:hidden}
+.s-quote .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.s-quote .words{padding:6cqh 5cqw;display:flex;flex-direction:column;justify-content:center}
+.s-quote blockquote{margin:0;font:700 6.6cqh/1.16 var(--display);text-wrap:balance}
+.s-quote cite{font:600 2.8cqh/1.2 var(--body);font-style:normal;color:var(--sky);margin-top:4cqh}
+.s-review{display:grid;grid-template-columns:1fr auto;gap:5cqw;align-items:center;background:#fffdf3;color:var(--noteink)}
+.s-review .eyebrow{color:#3a4a60}
+.s-review h2{font-size:8.4cqh;margin-top:2cqh}
+.s-review .stars{position:relative;display:inline-block;margin-top:4cqh;white-space:nowrap;font-size:0}
+.s-review .stars i{display:block}
+.s-review .stars i.on{position:absolute;inset:0;overflow:hidden}
+.s-review .stars i.off svg{fill:#e3dcc3}
+.s-review .stars svg{width:8cqh;height:8cqh;margin-right:.8cqh;fill:#f5a623}
+.s-review p{font-size:3.4cqh;line-height:1.35;margin:2.4cqh 0 0;color:#3a4a60}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:3cqw;margin-top:4cqh;flex:1;min-height:0}
+.mate{background:var(--panel);border-radius:1.6cqh;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.mate .ph{flex:1;min-height:0;background:#0b1628;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:2.4cqh;text-align:center}
+.mate .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mate div.t{padding:2cqh 2.2cqh}
+.mate b{font:800 3.6cqh/1.1 var(--body);display:block}
+.mate small{font-size:2.2cqh;color:var(--muted);line-height:1.3;display:block;margin-top:.8cqh}
 /* progress */
 .ticks{position:absolute;top:2.2cqh;right:3.2cqw;display:flex;gap:.8cqh}
 .ticks i{width:2.6cqh;height:.6cqh;border-radius:9px;background:rgba(169,184,204,.35)}
@@ -139,20 +201,20 @@ const CONFIG = {
  "rate_per_kwh": 0.156,
  "facts": [
   {
+   "big": "90,000",
+   "text": "cars fixed since Nghia opened the shop, by his own count"
+  },
+  {
+   "big": "25+",
+   "text": "years as Camden's neighborhood mechanic"
+  },
+  {
+   "big": "230",
+   "text": "newspapers on his first paper route in Minnesota, by bike"
+  },
+  {
    "big": "{panels}",
-   "text": "solar panels on the roof, each one with its own small inverter"
-  },
-  {
-   "big": "{annual_kwh}",
-   "text": "kWh a year expected, more than the {usage_kwh} kWh the shop uses"
-  },
-  {
-   "big": "{kw_dc}",
-   "text": "kilowatts of solar, built to last 25+ years"
-  },
-  {
-   "big": "~100,000",
-   "text": "cars this shop can fix over the system's life, on sunshine"
+   "text": "solar panels on the roof, working every day the sun is up"
   }
  ],
  "jokes_title": "From the wall at Nghia's",
@@ -196,20 +258,28 @@ const CONFIG = {
    13
   ],
   [
-   "money",
-   12
+   "trivia",
+   13
   ],
   [
    "photo",
    8
   ],
   [
+   "share",
+   13
+  ],
+  [
    "jokes",
    12
   ],
   [
-   "facts",
-   11
+   "quote",
+   10
+  ],
+  [
+   "ev",
+   13
   ],
   [
    "photo",
@@ -220,7 +290,11 @@ const CONFIG = {
    12
   ],
   [
-   "jokes",
+   "trivia",
+   13
+  ],
+  [
+   "crew",
    12
   ],
   [
@@ -228,14 +302,52 @@ const CONFIG = {
    8
   ],
   [
+   "facts",
+   12
+  ],
+  [
+   "money",
+   12
+  ],
+  [
+   "jokes",
+   12
+  ],
+  [
+   "review",
+   14
+  ],
+  [
+   "photo",
+   8
+  ],
+  [
    "gls",
-   13
+   8
   ],
   [
    "photo",
    8
   ]
  ],
+ "facts_title": "One mechanic, a lot of cars",
+ "review": {
+  "headline": "Leave Nghia a Google review",
+  "line": "4.7 stars from more than 540 reviews so far. Scan, tap the stars, say what you think.",
+  "link": "https://search.google.com/local/writereview?placeid=ChIJV7k2AHwxs1IRnqq-1Yd3OsU",
+  "rating": 4.7
+ },
+ "money_compare": {
+  "price": 60,
+  "one": "oil change at Nghia's",
+  "many": "oil changes at Nghia's"
+ },
+ "plain": {
+  "light_kw": 0.04,
+  "tv_kw": 0.1,
+  "home_month_kwh": 712,
+  "miles_per_kwh": 3
+ },
  "system": {
   "panels": 43,
   "kw_dc": 18.92,
@@ -260,31 +372,49 @@ const CONFIG = {
  "photos": [
   {
    "src": "img/photo1.jpg",
-   "cap": "43 panels on Nghia's roof, working every day the sun is up"
+   "cap": "Nghia's Auto: 43 solar panels, one very busy parking lot"
   },
   {
-   "src": "img/photo3.jpg",
-   "cap": "Nghia and Jacob from Great Lakes Solar"
-  },
-  {
-   "src": "img/photo4.jpg",
-   "cap": "Ribbon cutting, October 28, 2026"
+   "src": "img/nghia_crowd.jpg",
+   "cap": "The neighborhood showed up for Nghia. October 28, 2026",
+   "pos": "center 70%"
   },
   {
    "src": "img/photo5.jpg",
-   "cap": "Nghia with the first Great Lakes Solar Loon Award",
+   "cap": "Nghia with the first Loon Award, for all he does for Camden",
    "portrait": true
   },
   {
-   "src": "img/photo2.jpg",
-   "cap": "Built for North Minneapolis, powered by the sun"
+   "src": "img/photo3.jpg",
+   "cap": "Nghia with Jacob and Joey, before the panels went up"
   },
   {
    "src": "img/photo6.jpg",
    "cap": "Same shop you trust. Now solar powered."
   }
  ],
- "stale_hours": 3
+ "trivia": [],
+ "quotes": [
+  {
+   "t": "Do all you can do. Don't stop at what you can do. Do more.",
+   "by": "Nghia Trinh"
+  },
+  {
+   "t": "When you come in, I know you need your car.",
+   "by": "Nghia Trinh"
+  },
+  {
+   "t": "I do care about my work. I do care about my clients. I do care about my business.",
+   "by": "Nghia Trinh"
+  }
+ ],
+ "crew": [],
+ "stale_hours": 3,
+ "title_photo": {
+  "src": "img/nghia_shop.jpg",
+  "cap": "Nghia Trinh in his shop",
+  "pos": "72% 30%"
+ }
 };
 
 /* ---------- DATA: data.json from the GLS server; modeled from the design numbers if it is missing ---------- */
@@ -320,7 +450,7 @@ function data(){
   const fresh = LIVE.updated && (now - new Date(LIVE.updated)) < CONFIG.stale_hours * 3600e3;
   const out = Object.assign(m, { monthKwh: LIVE.monthKwh, totalKwh: LIVE.totalKwh, source: LIVE.source, updated: LIVE.updated });
   if (fresh && new Date(LIVE.updated).toDateString() === now.toDateString()){ out.todayKwh = LIVE.todayKwh; out.nowKw = LIVE.nowKw; }
-  else if (!fresh){ out.nowKw = 0; out.stale = true; }    // old feed: never show a made-up "right now"
+  else { out.nowKw = 0; out.todayKwh = 0; if (!fresh) out.stale = true; }    // no reading from today yet, or an old feed: never show a made-up "right now" or "today" (2026-12-15)
   out.peakKw = Math.max(m.peakKw, out.nowKw);
   return out;
 }
@@ -333,35 +463,90 @@ const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => { const v = CONFIG.s
 const chip = () => `<div class="chip"><img src="img/logo_wide.png" alt="Great Lakes Solar"><span>Solar by<br>Great Lakes Solar</span></div>`;
 const sampleTag = d => d.source === "live" ? "" : `<div class="demo">${d.source === "sample" ? "Sample numbers until the live feed is connected" : "Estimated from the system design"}</div>`;
 const updTag = d => d.source === "live" && d.updated ? `<div class="upd">Updated ${new Date(d.updated).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</div>` : "";
-let jokeIdx = 0, photoIdx = 0;
+let jokeIdx = 0, photoIdx = 0, triviaIdx = 0, quoteIdx = 0;
+const tag = o => o && o.approved === false ? `<span class="needok">Needs ${esc(CONFIG.client_short)}'s OK</span>` : "";
+const n0 = n => Math.round(n).toLocaleString("en-US");
+const plural = (n, w) => `${n0(n)} ${w}${Math.round(n) === 1 ? "" : "s"}`;
+
+/* Plain words for power and energy (Jacob 2026-12-15: nobody in the waiting room knows a kilowatt).
+   Round, everyday numbers: shop light 40 W, this TV 100 W, average Minnesota home 712 kWh a month (EIA 2024, about 1 kW around the clock),
+   electric car about 3 miles per kWh (new EVs average about 3.4; lower for winter and charging losses). */
+const P = Object.assign({ light_kw: .04, tv_kw: .1, home_month_kwh: 712, miles_per_kwh: 3 }, CONFIG.plain || {});
+function rightNow(kw){
+  if (kw < 2) return [n0(Math.max(1, kw / P.light_kw)), "LED shop lights"];
+  const homes = Math.floor(kw / (P.home_month_kwh / 730)); return [n0(homes), homes === 1 ? "Minnesota home" : "Minnesota homes"];
+}
+function tvTime(k){ const h = k / P.tv_kw; return h < 1 ? "under an hour" : h < 48 ? plural(h, "hour") : plural(h / 24, "day"); }
+function homeTime(k){ const m = k / P.home_month_kwh; return m < .95 ? plural(m * 30.4, "day") : m < 23.5 ? plural(m, "month") : `${(m / 12).toFixed(1)} years`; }
+/* road trips from Minneapolis, driving miles, rounded; the car sits between the last stop passed and the next one */
+const TRIPS = [[155, "Duluth"], [410, "Chicago"], [915, "Denver"], [1200, "New York City"], [1930, "Los Angeles"], [3860, "Los Angeles and back"], [7720, "Los Angeles and back, twice"], [24900, "all the way around the Earth"]];
+function trip(mi){
+  const LAP = 24900;
+  if (mi >= LAP) return { done: `all the way around the Earth${Math.floor(mi / LAP) > 1 ? ` ${Math.floor(mi / LAP)} times` : ""}`, next: "the next lap around the Earth", frac: (mi % LAP) / LAP };
+  const k = TRIPS.findIndex(([d]) => mi < d);
+  return { done: k > 0 ? TRIPS[k - 1][1] : null, next: TRIPS[k][1], frac: mi / TRIPS[k][0] };
+}
+/* share of the shop's electricity: solar made / the shop's average use over the same days (past Xcel bills; there is no meter on the shop's own use) */
+function shares(d){
+  const day = CONFIG.system.usage_kwh / 365, now = d.updated ? new Date(d.updated) : new Date(), start = new Date(CONFIG.start_date + "T00:00:00");   // up to the last reading
+  const m0 = new Date(now.getFullYear(), now.getMonth(), 1), from = start > m0 ? start : m0;
+  const pct = (k, a) => 100 * k / (day * Math.max((now - a) / DAY, .5));
+  return { month: pct(d.monthKwh, from), all: pct(d.totalKwh, start), year: 100 * CONFIG.system.annual_kwh / CONFIG.system.usage_kwh };
+}
+const CAR = `<svg viewBox="0 0 120 56" aria-hidden="true"><path d="M8 40V28c0-4 3-6 7-7l13-2 13-13c2-2 5-3 8-3h26c4 0 7 1 9 4l12 13 12 3c4 1 6 4 6 8v9z" fill="#9cc3ea"/><path d="M36 19l10-10h14v10zM65 9h10c2 0 4 1 5 2l7 8H65z" fill="#122440"/><path d="M56 25l-9 11h8l-3 9 11-12h-8l4-8z" fill="#fff3a3"/><circle cx="30" cy="42" r="10" fill="#0b1628" stroke="#f4f7fb" stroke-width="4"/><circle cx="92" cy="42" r="10" fill="#0b1628" stroke="#f4f7fb" stroke-width="4"/></svg>`;
+const STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7l-6.3 3.4 1.3-7L1.8 9.2l7.1-.9z"/></svg>`;
 const since = () => new Date(CONFIG.start_date + "T12:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
 
+const moneyWords = $ => { const c = CONFIG.money_compare; const n = c ? Math.floor($ / c.price) : 0; return n >= 1 ? `So far that's about ${n0(n)} ${esc(n === 1 ? c.one : c.many)}. ` : ""; };
+
 const BUILD = {
-  title: () => `<section class="slide s-title"><div class="eyebrow">Welcome to ${esc(CONFIG.client)}</div>
-      <h1>${esc(CONFIG.headline)}</h1><div class="tag">${esc(CONFIG.tagline)}</div>${chip()}</section>`,
-  live: () => { const d = data(), up = d.nowKw > 0.05;
-      return `<section class="slide"><div class="eyebrow"><span class="dot ${up ? "" : "rest"}"></span>Live from the roof</div>
-      <h2>${up ? "Making power right now" : d.stale ? "Today's sunshine, so far" : "Sun's down. The panels rest until morning."}</h2>
-      <div class="live"><div class="sun"><canvas id="sunc" width="1200" height="600" aria-label="Today's solar production curve"></canvas></div>
+  title: () => { const p = CONFIG.title_photo; return `<section class="slide s-title ${p ? "pic" : ""}"><div class="eyebrow">Welcome to ${esc(CONFIG.client)}</div>
+      <h1>${esc(CONFIG.headline)}</h1><div class="tag">${esc(CONFIG.tagline)}</div>${p ? `<div class="who"><img src="${p.src}" alt="${esc(p.cap)}" style="object-position:${esc(p.pos || "center")}"></div>` : ""}</section>`; },
+  live: () => { const d = data(), up = d.nowKw > 0.05, [n, what] = rightNow(d.nowKw);
+      return `<section class="slide"><div class="eyebrow"><span class="dot ${up ? "" : "rest"}"></span>Live from ${esc(CONFIG.client_short)}'s roof</div>
+      <h2>${up ? "Right now, the sun could run" : d.stale ? "Counting every sunny day" : "Sun's down. The panels rest until morning."}</h2>
+      <div class="live plain"><div>${up ? `<div class="bignum" style="margin-top:0">${n}<small>${what}</small></div>` : ""}<div class="sun" style="${up ? "width:82%;margin-top:2cqh" : ""}"><canvas id="sunc" width="1200" height="${up ? 420 : 600}" style="${up ? "height:auto" : ""}" aria-label="Where the sun is in its day"></canvas></div></div>
         <div class="stats">
-          <div class="stat"><b>${d.nowKw.toFixed(1)}<span class="unit">kW</span></b><small>Power right now</small></div>
-          <div class="stat"><b>${kwh(d.todayKwh)}<span class="unit">kWh</span></b><small>Made so far today</small></div>
-          <div class="stat"><b>${kwh(d.totalKwh)}<span class="unit">kWh</span></b><small>Made since ${since()}</small></div>
+          ${d.todayKwh > 0 ? `<div class="stat"><small>Today's sun so far could run this TV for</small><b>${tvTime(d.todayKwh)}</b></div>` : ""}
+          <div class="stat"><small>Since ${since()}, enough for a Minnesota home for</small><b>${homeTime(d.totalKwh)}</b></div>
         </div></div>${sampleTag(d)}${updTag(d)}${chip()}</section>`; },
+  share: () => { const d = data(), s = shares(d), v = Math.min(s.month, 100), C = 2 * Math.PI * 44;
+      return `<section class="slide"><div class="eyebrow">Powered by the roof</div><h2>How much of this shop runs on sun?</h2>
+      <div class="share plain"><div class="ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" cx="50" cy="50" r="44" stroke-dasharray="${C * v / 100} ${C}"/></svg>
+        <div><b style="${s.month >= 99.5 ? "font-size:11cqh" : ""}">${n0(s.month)}%</b><span>of the shop's electricity this month</span></div></div>
+        <div class="stats">
+          <div class="stat"><b>${n0(s.year)}%</b><small>expected over a full year: more than the whole shop uses</small></div>
+          <div class="stat"><b>${n0(s.all)}%</b><small>since the panels turned on ${since()}</small></div>
+          <p class="sub" style="margin:0;font-size:2.3cqh">Short winter days make less, long summer days make extra. Compared with the shop's average use on past power bills.</p>
+        </div></div>${sampleTag(d)}${chip()}</section>`; },
+  ev: () => { const d = data(), today = d.todayKwh * P.miles_per_kwh, all = d.totalKwh * P.miles_per_kwh, tr = trip(all), big = today >= 1;
+      return `<section class="slide plain"><div class="eyebrow">If sunshine were gas</div><h2>${big ? "Today's sun could drive an electric car" : "This month's sun could drive an electric car"}</h2>
+      <div class="mid"><div class="bignum">${plural(big ? today : d.monthKwh * P.miles_per_kwh, "mile")}${big ? `<small>so far today</small>` : ""}</div>
+      <p class="sub" style="margin:3cqh 0 0;font-size:3.4cqh;color:var(--ink);max-width:86cqw">Since ${since()}: <b>${n0(all)} miles</b>.${tr.done ? ` ${tr.done.startsWith("all") ? "That's" : "Farther than Minneapolis to"} ${esc(tr.done)}.` : ""}</p>
+      <div class="road"><div class="strip"></div><div style="position:absolute;left:5cqw;right:5cqw;top:0;bottom:0"><div style="position:absolute;left:${(tr.frac * 100).toFixed(1)}%;top:0;bottom:0">${CAR}</div></div></div>
+      <div class="roadends"><span>${esc(CONFIG.client)}</span><span>Next stop: ${esc(tr.next)}</span></div></div>${sampleTag(d)}</section>`; },
   money: () => { const d = data(), r = CONFIG.rate_per_kwh; return `<section class="slide"><div class="eyebrow">Money the sun saved ${esc(CONFIG.client_short)}</div>
       <h2>The sun doesn't send a bill.</h2>
       <div class="money">
-        <div class="stat"><b>${usd(d.todayKwh*r)}</b><small>Saved today</small></div>
+        ${d.todayKwh*r >= .01 ? `<div class="stat"><b>${usd(d.todayKwh*r)}</b><small>Saved today</small></div>` : ""}
         <div class="stat"><b>${usd(d.monthKwh*r)}</b><small>Saved this month</small></div>
-        <div class="stat hero"><b>${usd(d.totalKwh*r)}</b><small>Saved since the panels turned on</small></div>
+        <div class="stat hero"><b>${usd(d.totalKwh*r)}</b><small>Saved since ${since()}</small></div>
       </div>
-      <p class="sub" style="margin-top:4cqh">A full year of sunshine is worth about ${usd(CONFIG.system.annual_kwh*r)} in electricity here.</p>${sampleTag(d)}${chip()}</section>`; },
-  facts: () => `<section class="slide"><div class="eyebrow">Solar by the numbers</div>
-      <h2>What's on the roof</h2>
-      <div class="facts">${CONFIG.facts.map(f => `<div class="fact"><b>${esc(fill(f.big))}</b><span>${esc(fill(f.text))}</span></div>`).join("")}</div>${chip()}</section>`,
+      <p class="sub" style="margin-top:6cqh;font-size:3.6cqh;max-width:72cqw">${moneyWords(d.totalKwh*r)}A full year of sunshine is worth about ${usd(CONFIG.system.annual_kwh*r)} in electricity here.</p>${sampleTag(d)}${chip()}</section>`; },
+  facts: () => `<section class="slide"><div class="eyebrow">${esc(CONFIG.client)} by the numbers</div>
+      <h2>${esc(CONFIG.facts_title || "Fun facts")}</h2>
+      <div class="facts">${CONFIG.facts.map(f => `<div class="fact"><b>${esc(fill(f.big))}</b><span>${esc(fill(f.text))}</span></div>`).join("")}</div></section>`,
   photo: () => { const p = CONFIG.photos[photoIdx++ % CONFIG.photos.length];
-      const img = p.portrait ? `<img class="bg" src="${p.src}" alt=""><img class="fit" src="${p.src}" alt="${esc(p.cap)}">` : `<img src="${p.src}" alt="${esc(p.cap)}">`;
-      return `<section class="slide s-photo">${img}<div class="cap">${esc(p.cap)}</div>${chip()}</section>`; },
+      const img = p.portrait ? `<img class="bg" src="${p.src}" alt=""><img class="fit" src="${p.src}" alt="${esc(p.cap)}">` : `<img src="${p.src}" alt="${esc(p.cap)}" style="object-position:${esc(p.pos || "center")}">`;
+      return `<section class="slide s-photo">${img}${tag(p)}<div class="cap">${esc(p.cap)}</div></section>`; },
+  trivia: () => { const q = CONFIG.trivia[triviaIdx++ % CONFIG.trivia.length];
+      return `<section class="slide s-trivia">${tag(q)}<div class="eyebrow">${esc(CONFIG.client_short)} trivia</div><h2>${esc(q.q)}</h2><div class="ans">${esc(q.a)}</div><div class="wait">Take a guess...</div></section>`; },
+  quote: () => { const q = CONFIG.quotes[quoteIdx++ % CONFIG.quotes.length], p = CONFIG.title_photo;
+      return `<section class="slide s-quote" style="${p ? "" : "grid-template-columns:1fr"}">${p ? `<div class="pic"><img src="${p.src}" alt="${esc(p.cap)}" style="object-position:${esc(p.pos || "center")}"></div>` : ""}<div class="words">${tag(q)}<blockquote>\u201c${esc(q.t)}\u201d</blockquote><cite>${esc(q.by)}</cite></div></section>`; },
+  review: () => { const r = CONFIG.review; return `<section class="slide s-review"><div><div class="eyebrow">How did we do?</div><h2>${esc(r.headline)}</h2>
+      <div class="stars"><i class="off">${STAR.repeat(5)}</i><i class="on" style="width:${20 * (r.rating || 5)}%">${STAR.repeat(5)}</i></div><p>${esc(r.line)}</p></div><div class="qrbox"><div class="qr" data-qr="${esc(r.link)}"></div><p>Point your phone camera here</p></div></section>`; },
+  crew: () => `<section class="slide"><div class="eyebrow">The people under the hood</div><h2>Meet the crew</h2>
+      <div class="crew">${CONFIG.crew.map(m => `<div class="mate" style="position:relative">${tag(m)}<div class="ph">${m.src ? `<img src="${m.src}" alt="${esc(m.name)}" style="object-position:${esc(m.pos || "center")}">` : "Photo to come"}</div><div class="t"><b>${esc(m.name)}</b><small>${esc(m.line)}</small></div></div>`).join("")}</div></section>`,
   jokes: () => { const n = CONFIG.jokes.length, pick = [0,1,2].map(i => CONFIG.jokes[(jokeIdx + i) % n]); jokeIdx = (jokeIdx + 3) % n;
       return `<section class="slide s-jokes"><div class="eyebrow">${esc(CONFIG.jokes_title)}</div>
       <div class="board">${pick.map(j => `<div class="note">${j.approved === false ? `<span class="ok">needs OK</span>` : ""}${esc(j.t)}${j.by ? `<small>${esc(j.by)}</small>` : ""}</div>`).join("")}</div></section>`; },
@@ -371,31 +556,27 @@ const BUILD = {
   gls: () => `<section class="slide s-gls"><div><img class="logo" src="img/logo_wide.png" alt="Great Lakes Solar">
       <div class="eyebrow">Great Lakes Solar</div><h2>${esc(CONFIG.gls.headline)}</h2>
       <div class="contact"><div><span>Call or text</span>${esc(CONFIG.gls.phone)}</div><div><span>Email</span>${esc(CONFIG.gls.email)}</div><div><span>Web</span>${esc(CONFIG.gls.web)}</div></div></div>
-      <div class="qrbox"><div id="qr"></div><p>Scan to see if solar fits you</p></div></section>`
+      <div class="qrbox"><div class="qr" data-qr="${esc(CONFIG.gls.qr)}"></div><p>Scan to see if solar fits you</p></div></section>`
 };
-/* slides with nothing to show drop out (no photos, fewer than 3 jokes, no prices) */
-const ORDER = CONFIG.order.filter(([k]) => BUILD[k] && !(k === "photo" && !CONFIG.photos.length) && !(k === "jokes" && CONFIG.jokes.length < 3) && !(k === "prices" && !CONFIG.prices.length));
+/* slides with nothing to show drop out (no photos, fewer than 3 jokes, no prices, no approved trivia, quotes or crew) */
+const HAS = { photo: () => CONFIG.photos.length, jokes: () => CONFIG.jokes.length >= 3, prices: () => CONFIG.prices.length, facts: () => CONFIG.facts.length,
+  trivia: () => CONFIG.trivia?.length, quote: () => CONFIG.quotes?.length, crew: () => CONFIG.crew?.length, review: () => CONFIG.review?.link, share: () => CONFIG.system.usage_kwh };
+const ORDER = CONFIG.order.filter(([k]) => BUILD[k] && (!HAS[k] || HAS[k]()));
 
 /* ---------- PLAYER ---------- */
 const stage = document.getElementById("stage");
 let i = -1, timer = null;
-function drawSun(){
+function drawSun(){   // the sun's day, no units: the dotted arc is the sun's path, the dot is where it is now (2026-12-15)
   const c = document.getElementById("sunc"); if (!c) return;
-  const d = data(), x = c.getContext("2d"), W = c.width, H = c.height, padL = 70, padB = 60, padT = 30;
-  const x0 = 5, x1 = 21, xs = h => padL + (h - x0) / (x1 - x0) * (W - padL - 20);
-  const yMax = Math.max(1, Math.ceil(d.peakKw / 2) * 2), ys = k => H - padB - k / yMax * (H - padB - padT);
-  x.clearRect(0,0,W,H); x.font = "26px Inter, Arial"; x.fillStyle = "#a9b8cc"; x.strokeStyle = "rgba(169,184,204,.18)"; x.lineWidth = 1;
-  for (let k = 0; k <= yMax; k += yMax / 2){ x.beginPath(); x.moveTo(padL, ys(k)); x.lineTo(W-20, ys(k)); x.stroke(); x.fillText(k + " kW", 0, ys(k) + 9); }
-  [6,9,12,15,18,21].forEach(h => x.fillText(h === 12 ? "noon" : (h % 12) + (h < 12 ? "am" : "pm"), xs(h) - 26, H - 16));
-  const curve = (to) => { x.beginPath(); x.moveTo(xs(d.rise), ys(0));
-    for (let h = d.rise; h <= to; h += 0.05){ x.lineTo(xs(h), ys(d.peakKw * Math.sin(Math.PI * (h - d.rise) / (d.set - d.rise)))); } };
-  curve(d.set); x.lineTo(xs(d.set), ys(0)); x.strokeStyle = "rgba(156,195,234,.45)"; x.setLineDash([8,8]); x.lineWidth = 3; x.stroke(); x.setLineDash([]);
-  const upto = Math.min(Math.max(d.hour, d.rise), d.set);
-  /* the dotted curve is an average day this month, not a reading: only the dot and its line are live (2026-12-15) */
-  x.fillStyle = "#9cc3ea"; x.font = "22px Inter, Arial"; x.fillText("average day this month", xs((d.rise + d.set) / 2) - 112, ys(d.peakKw) - 14);
-  if (upto > d.rise && d.nowKw > 0.05){ const X = xs(upto), Y = ys(d.nowKw);
-    x.strokeStyle = "#7fd19b"; x.lineWidth = 6; x.beginPath(); x.moveTo(X, ys(0)); x.lineTo(X, Y); x.stroke();
-    x.beginPath(); x.arc(X, Y, 13, 0, 7); x.fillStyle = "#7fd19b"; x.fill(); x.font = "bold 26px Inter, Arial"; x.fillText("now", X + 20, Y + 8); }
+  const d = data(), x = c.getContext("2d"), W = c.width, H = c.height, base = H - 56, top = 46, L = 60, R = W - 60;
+  const X = f => L + f * (R - L), Y = f => base - Math.sin(Math.PI * f) * (base - top);
+  const f = Math.min(Math.max((d.hour - d.rise) / (d.set - d.rise), 0), 1), up = d.hour > d.rise && d.hour < d.set;
+  const hm = h => { const m = Math.round(h * 60 / 10) * 10; return `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, "0")}`; };
+  x.clearRect(0, 0, W, H); x.strokeStyle = "rgba(169,184,204,.35)"; x.lineWidth = 3; x.beginPath(); x.moveTo(0, base); x.lineTo(W, base); x.stroke();
+  x.setLineDash([10, 12]); x.strokeStyle = "rgba(156,195,234,.6)"; x.lineWidth = 4; x.beginPath(); for (let k = 0; k <= 1.001; k += .02) x[k ? "lineTo" : "moveTo"](X(k), Y(k)); x.stroke(); x.setLineDash([]);
+  x.fillStyle = "#a9b8cc"; x.font = "30px Inter, Arial"; x.textAlign = "left"; x.fillText(`Sunrise about ${hm(d.rise)}`, 0, H - 10); x.textAlign = "right"; x.fillText(`Sunset about ${hm(d.set)}`, W, H - 10);
+  if (up){ const g = x.createRadialGradient(X(f), Y(f), 8, X(f), Y(f), 46); g.addColorStop(0, "#fff3a3"); g.addColorStop(.45, "#fff3a3"); g.addColorStop(1, "rgba(255,243,163,0)");
+    x.fillStyle = g; x.beginPath(); x.arc(X(f), Y(f), 46, 0, 7); x.fill(); }
 }
 function show(n){
   i = (n + ORDER.length) % ORDER.length;
@@ -404,10 +585,11 @@ function show(n){
   stage.insertAdjacentHTML("beforeend", BUILD[kind]());
   const el = stage.querySelector(".slide:last-of-type");
   stage.querySelector(".ticks")?.remove();
-  stage.insertAdjacentHTML("beforeend", `<div class="ticks ${kind==="gls"||kind==="jokes"?"light":""}">${ORDER.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>`);
+  stage.insertAdjacentHTML("beforeend", `<div class="ticks ${["gls","jokes","review"].includes(kind)?"light":""}">${ORDER.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>`);
   requestAnimationFrame(() => { el.classList.add("on"); if (old){ old.classList.remove("on"); setTimeout(() => old.remove(), 1000); } });
   if (kind === "live") drawSun();
-  if (kind === "gls" && window.QRCode) new QRCode(document.getElementById("qr"), { text: CONFIG.gls.qr, width: 512, height: 512, colorDark: "#172f56", colorLight: "#ffffff" });
+  const qr = el.querySelector(".qr");
+  if (qr && window.QRCode) new QRCode(qr, { text: qr.dataset.qr, width: 512, height: 512, colorDark: "#172f56", colorLight: "#ffffff" });
   clearTimeout(timer); timer = setTimeout(() => show(i + 1), secs * 1000);
 }
 stage.addEventListener("click", () => show(i + 1));
