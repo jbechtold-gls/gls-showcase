@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nghia's Auto solar screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,500;8..144,700&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap">
+<style>
+/* GLS client showcase screen (template v2, 2026-11-04). Built by automations/showcase.py from config/showcase/<job>.json.
+   One 16:9 TV stage, slides crossfade full-bleed; GLS logo chip rides on solar + photo slides. Single dark look on purpose (TV in a bright waiting room). */
+:root{
+  --bg:#0b1628;          /* night navy, page behind the stage */
+  --stage:#122440;       /* slide ground */
+  --panel:#1b3157;       /* raised number panels */
+  --lake:#3e78b2;        /* GLS lake blue accent */
+  --sky:#9cc3ea;         /* light accent for labels */
+  --ink:#f4f7fb;         /* main text */
+  --muted:#a9b8cc;       /* secondary text */
+  --note:#fff3a3;        /* sticky-note paper, from the client's wall */
+  --note2:#ffe0ef;
+  --note3:#d9f2c6;
+  --noteink:#1d2633;
+  --good:#7fd19b;        /* production glow */
+  --display:"Roboto Serif",Georgia,"Times New Roman",serif;
+  --body:Inter,"Helvetica Neue",Arial,sans-serif;
+  --hand:"Permanent Marker","Comic Sans MS","Chalkboard SE",cursive;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body.tv{padding:0;cursor:none}
+.stage{position:relative;width:min(100%,calc((100vh - 32px) * 16 / 9));aspect-ratio:16/9;max-width:100%;
+  background:var(--stage);overflow:hidden;container-type:size;border-radius:6px;cursor:pointer}
+body.tv .stage{width:min(100vw,calc(100vh * 16 / 9));border-radius:0;cursor:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:5cqh 5cqw;box-sizing:border-box;
+  opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.eyebrow{font:600 2.1cqh/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;line-height:1.05}
+h1{font-size:9cqh}
+h2{font-size:6.6cqh}
+.unit{font-size:.36em;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:.2em}
+.sub{font-size:2.9cqh;color:var(--muted);line-height:1.35;max-width:62cqw}
+/* logo chip (navy logo needs a light ground) */
+.chip{position:absolute;right:3.2cqw;bottom:4cqh;background:#fff;border-radius:1.4cqh;padding:1.2cqh 1.6cqh;
+  display:flex;align-items:center;gap:1.2cqh;box-shadow:0 .8cqh 2.4cqh rgba(0,0,0,.35)}
+.chip img{height:6cqh;width:auto;display:block}
+.chip span{font:600 1.7cqh/1.2 var(--body);color:#172f56}
+.demo{position:absolute;left:3.2cqw;bottom:4cqh;font:600 1.6cqh/1 var(--body);color:var(--muted);
+  border:1px solid rgba(169,184,204,.4);border-radius:99px;padding:.8cqh 1.4cqh}
+/* title */
+.s-title{justify-content:center;background:radial-gradient(120cqh 80cqh at 85% 15%,rgba(62,120,178,.45),transparent 60%),var(--stage)}
+.s-title h1{font-size:10.5cqh;max-width:72cqw}
+.s-title .tag{font:400 4.4cqh/1.2 var(--hand);color:var(--note);margin-top:4cqh;transform:rotate(-2deg);max-width:70cqw}
+/* live */
+.live{display:grid;grid-template-columns:1.25fr 1fr;gap:4cqw;flex:1;align-items:center;margin-top:3cqh}
+.sun{position:relative;aspect-ratio:2/1;max-width:100%}
+.sun canvas{width:100%;height:100%;display:block}
+.stats{display:grid;gap:2.6cqh}
+.stat{background:var(--panel);border-radius:1.6cqh;padding:2.4cqh 2.8cqh}
+.stat b{display:block;font:800 7cqh/1 var(--body);font-variant-numeric:tabular-nums}
+.stat small{font-size:2.2cqh;color:var(--muted)}
+.dot{display:inline-block;width:1.6cqh;height:1.6cqh;border-radius:50%;background:var(--good);margin-right:1cqh;
+  box-shadow:0 0 0 0 rgba(127,209,155,.6);animation:pulse 2s infinite}
+.dot.rest{background:var(--muted);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 1.6cqh rgba(127,209,155,0)}100%{box-shadow:0 0 0 0 rgba(127,209,155,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.upd{position:absolute;left:5cqw;bottom:4cqh;font:400 1.7cqh/1 var(--body);color:var(--muted)}
+/* savings */
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;margin-top:5cqh}
+.money .stat b{font-size:9cqh}
+.money .stat.hero{background:var(--lake)}
+.money .stat.hero small{color:#e6f0fa}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:3cqh 4cqw;margin-top:5cqh}
+.fact{display:flex;gap:2cqw;align-items:baseline}
+.fact b{font:800 6.4cqh/1 var(--body);color:var(--sky);min-width:20cqw;font-variant-numeric:tabular-nums}
+.fact span{font-size:2.8cqh;line-height:1.3}
+/* photo: landscape fills the screen; portrait sits on a blurred copy of itself */
+.s-photo{padding:0}
+.s-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-photo img.bg{filter:blur(4cqh) brightness(.55);transform:scale(1.1)}
+.s-photo img.fit{object-fit:contain}
+.s-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:10cqh 4cqw 4.5cqh;
+  background:linear-gradient(transparent,rgba(8,16,30,.88));font:700 4.4cqh/1.15 var(--display);max-width:70cqw}
+/* jokes */
+.s-jokes{background:repeating-linear-gradient(0deg,#eef0f2 0 2px,#e4e7ea 2px 4px);color:var(--noteink)}
+.s-jokes .eyebrow{color:#3a4a60}
+.board{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;align-items:center;margin-top:2cqh}
+.note{position:relative;background:var(--note);padding:4cqh 3cqh;min-height:30cqh;box-shadow:0 1cqh 2cqh rgba(0,0,0,.18);
+  font:400 4cqh/1.25 var(--hand);display:flex;flex-direction:column;justify-content:center}
+.note:nth-child(1){transform:rotate(-3deg)}
+.note:nth-child(2){transform:rotate(2deg);background:var(--note2)}
+.note:nth-child(3){transform:rotate(-1deg);background:var(--note3)}
+.note small{display:block;font:600 1.7cqh/1 var(--body);margin-top:2cqh;opacity:.65}
+.note .ok{position:absolute;top:1.2cqh;right:1.2cqh;font:700 1.5cqh/1 var(--body);background:#b42318;color:#fff;padding:.5cqh .9cqh;border-radius:99px}
+/* prices */
+.menu{margin-top:4cqh;display:grid;gap:0;max-width:78cqw}
+.row{display:flex;align-items:baseline;gap:2cqw;padding:2.2cqh 0;border-bottom:1px solid rgba(169,184,204,.25);font-size:4cqh}
+.row .lead{flex:1;border-bottom:.3cqh dotted rgba(169,184,204,.45);transform:translateY(-1cqh)}
+.row b{font:800 4.6cqh/1 var(--body);font-variant-numeric:tabular-nums}
+.row em{font-style:normal;font-size:2.2cqh;color:var(--muted);margin-left:1cqw}
+/* gls */
+.s-gls{display:grid;grid-template-columns:1fr auto;gap:5cqw;align-items:center;background:#f4f7fb;color:#172f56}
+.s-gls .eyebrow{color:var(--lake)}
+.s-gls h2{font-size:8cqh;margin-top:2cqh}
+.s-gls .logo{height:16cqh;width:auto;margin-bottom:3cqh}
+.contact{margin-top:4cqh;display:grid;gap:1.6cqh;font:600 3.6cqh/1.2 var(--body)}
+.contact span{color:#3e5878;font-weight:400;font-size:2.4cqh;display:block}
+.qrbox{background:#fff;padding:2.6cqh;border-radius:2cqh;box-shadow:0 1cqh 3cqh rgba(23,47,86,.18);text-align:center}
+.qrbox #qr img,.qrbox #qr canvas{width:38cqh!important;height:38cqh!important;display:block}
+.qrbox p{margin:1.6cqh 0 0;font:600 2.2cqh/1 var(--body)}
+/* progress */
+.ticks{position:absolute;top:2.2cqh;right:3.2cqw;display:flex;gap:.8cqh}
+.ticks i{width:2.6cqh;height:.6cqh;border-radius:9px;background:rgba(169,184,204,.35)}
+.ticks i.on{background:var(--sky)}
+.ticks.light i{background:rgba(23,47,86,.2)}
+.ticks.light i.on{background:#172f56}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" tabindex="0" aria-label="Solar showcase slideshow. Click or press the arrow keys to change slides."></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ---------- CONFIG: written by automations/showcase.py from config/showcase/<job>.json. Do not edit here. ---------- */
+const CONFIG = {
+ "client": "Nghia's Auto",
+ "client_short": "Nghia",
+ "tagline": "The good news is, there is no bad news when it comes to Nghia's!",
+ "headline": "This shop runs on sunshine.",
+ "start_date": "2026-10-30",
+ "rate_per_kwh": 0.156,
+ "facts": [
+  {
+   "big": "{panels}",
+   "text": "solar panels on the roof, each one with its own small inverter"
+  },
+  {
+   "big": "{annual_kwh}",
+   "text": "kWh a year expected, more than the {usage_kwh} kWh the shop uses"
+  },
+  {
+   "big": "{kw_dc}",
+   "text": "kilowatts of solar, built to last 25+ years"
+  },
+  {
+   "big": "~100,000",
+   "text": "cars this shop can fix over the system's life, on sunshine"
+  }
+ ],
+ "jokes_title": "From the wall at Nghia's",
+ "prices_title": "Popular services",
+ "prices": [
+  {
+   "item": "Oil change",
+   "price": "$60"
+  },
+  {
+   "item": "Windshield wiper blade",
+   "price": "$20",
+   "note": "each"
+  },
+  {
+   "item": "Brakes",
+   "price": "$250",
+   "note": "per side"
+  },
+  {
+   "item": "Tires",
+   "price": "Ask Nghia",
+   "note": "price coming"
+  }
+ ],
+ "prices_footer": "Ask at the counter for anything else.",
+ "gls": {
+  "headline": "Want solar like Nghia's?",
+  "phone": "(952) 222-7912",
+  "email": "jbechtold@greatlakesolar.com",
+  "web": "greatlakesolar.com",
+  "qr": "https://greatlakesolar.com/?utm_source=nghia-tv&utm_medium=qr&utm_campaign=showcase"
+ },
+ "order": [
+  [
+   "title",
+   9
+  ],
+  [
+   "live",
+   13
+  ],
+  [
+   "money",
+   12
+  ],
+  [
+   "photo",
+   8
+  ],
+  [
+   "jokes",
+   12
+  ],
+  [
+   "facts",
+   11
+  ],
+  [
+   "photo",
+   8
+  ],
+  [
+   "prices",
+   12
+  ],
+  [
+   "jokes",
+   12
+  ],
+  [
+   "photo",
+   8
+  ],
+  [
+   "gls",
+   13
+  ],
+  [
+   "photo",
+   8
+  ]
+ ],
+ "system": {
+  "panels": 43,
+  "kw_dc": 18.92,
+  "annual_kwh": 22338,
+  "usage_kwh": 16210,
+  "expected_monthly_kwh": [
+   446,
+   850,
+   1507,
+   2784,
+   2873,
+   2965,
+   3288,
+   2674,
+   2226,
+   1519,
+   720,
+   487
+  ]
+ },
+ "jokes": [],
+ "photos": [
+  {
+   "src": "img/photo1.jpg",
+   "cap": "43 panels on Nghia's roof, working every day the sun is up"
+  },
+  {
+   "src": "img/photo3.jpg",
+   "cap": "Nghia and Jacob from Great Lakes Solar"
+  },
+  {
+   "src": "img/photo4.jpg",
+   "cap": "Ribbon cutting, October 28, 2026"
+  },
+  {
+   "src": "img/photo5.jpg",
+   "cap": "Nghia with the first Great Lakes Solar Loon Award",
+   "portrait": true
+  },
+  {
+   "src": "img/photo2.jpg",
+   "cap": "Built for North Minneapolis, powered by the sun"
+  },
+  {
+   "src": "img/photo6.jpg",
+   "cap": "Same shop you trust. Now solar powered."
+  }
+ ],
+ "stale_hours": 3
+};
+
+/* ---------- DATA: data.json from the GLS server; modeled from the design numbers if it is missing ---------- */
+const DAY = 864e5;
+function daysIn(m, y){ return new Date(y, m + 1, 0).getDate(); }
+function expectedDayKwh(d){ const m = d.getMonth(); return CONFIG.system.expected_monthly_kwh[m] / daysIn(m, d.getFullYear()); }
+function sunWindow(d){ // rough sunrise/sunset hours for Minnesota by month (same table as the server)
+  const rise=[7.8,7.4,6.6,6.6,5.8,5.4,5.5,6.1,6.8,7.4,7.1,7.6][d.getMonth()];
+  const set =[16.9,17.6,19.2,19.9,20.6,21.0,20.9,20.3,19.4,18.4,16.9,16.6][d.getMonth()];
+  return [rise,set];
+}
+function modeled(now){
+  const [r,s] = sunWindow(now), h = now.getHours() + now.getMinutes()/60, len = s - r;
+  const dayKwh = expectedDayKwh(now);
+  const peakKw = dayKwh * Math.PI / (2 * len);           // area under half-sine = dayKwh
+  const frac = Math.min(Math.max((h - r) / len, 0), 1);
+  const nowKw = (h > r && h < s) ? peakKw * Math.sin(Math.PI * frac) : 0;
+  const todayKwh = dayKwh * (1 - Math.cos(Math.PI * frac)) / 2;
+  let total = todayKwh, month = todayKwh;
+  const start = new Date(CONFIG.start_date + "T00:00:00");
+  for (let d = new Date(start); d < new Date(now.getFullYear(), now.getMonth(), now.getDate()); d = new Date(+d + DAY)){
+    const k = expectedDayKwh(d); total += k; if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) month += k;
+  }
+  return { nowKw, peakKw, todayKwh, monthKwh: month, totalKwh: total, rise: r, set: s, hour: h, updated: null, source: "modeled" };
+}
+let LIVE = null;
+async function loadLive(){
+  try { const r = await fetch("data.json?ts=" + Date.now(), { cache: "no-store" }); if (r.ok) LIVE = await r.json(); } catch(e) { /* keep the last good numbers */ }
+}
+function data(){
+  const now = new Date(), m = modeled(now);
+  if (!LIVE) return m;
+  const fresh = LIVE.updated && (now - new Date(LIVE.updated)) < CONFIG.stale_hours * 3600e3;
+  const out = Object.assign(m, { monthKwh: LIVE.monthKwh, totalKwh: LIVE.totalKwh, source: LIVE.source, updated: LIVE.updated });
+  if (fresh && new Date(LIVE.updated).toDateString() === now.toDateString()){ out.todayKwh = LIVE.todayKwh; out.nowKw = LIVE.nowKw; }
+  else if (!fresh){ out.nowKw = 0; out.stale = true; }    // old feed: never show a made-up "right now"
+  out.peakKw = Math.max(m.peakKw, out.nowKw);
+  return out;
+}
+const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+const kwh = n => Math.round(n).toLocaleString("en-US");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => { const v = CONFIG.system[k]; return typeof v === "number" && v >= 1000 ? kwh(v) : (v ?? ""); });
+
+/* ---------- SLIDES ---------- */
+const chip = () => `<div class="chip"><img src="img/logo_wide.png" alt="Great Lakes Solar"><span>Solar by<br>Great Lakes Solar</span></div>`;
+const sampleTag = d => d.source === "live" ? "" : `<div class="demo">${d.source === "sample" ? "Sample numbers until the live feed is connected" : "Estimated from the system design"}</div>`;
+const updTag = d => d.source === "live" && d.updated ? `<div class="upd">Updated ${new Date(d.updated).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</div>` : "";
+let jokeIdx = 0, photoIdx = 0;
+const since = () => new Date(CONFIG.start_date + "T12:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+
+const BUILD = {
+  title: () => `<section class="slide s-title"><div class="eyebrow">Welcome to ${esc(CONFIG.client)}</div>
+      <h1>${esc(CONFIG.headline)}</h1><div class="tag">${esc(CONFIG.tagline)}</div>${chip()}</section>`,
+  live: () => { const d = data(), up = d.nowKw > 0.05;
+      return `<section class="slide"><div class="eyebrow"><span class="dot ${up ? "" : "rest"}"></span>Live from the roof</div>
+      <h2>${up ? "Making power right now" : d.stale ? "Today's sunshine, so far" : "Sun's down. The panels rest until morning."}</h2>
+      <div class="live"><div class="sun"><canvas id="sunc" width="1200" height="600" aria-label="Today's solar production curve"></canvas></div>
+        <div class="stats">
+          <div class="stat"><b>${d.nowKw.toFixed(1)}<span class="unit">kW</span></b><small>Power right now</small></div>
+          <div class="stat"><b>${kwh(d.todayKwh)}<span class="unit">kWh</span></b><small>Made so far today</small></div>
+          <div class="stat"><b>${kwh(d.totalKwh)}<span class="unit">kWh</span></b><small>Made since ${since()}</small></div>
+        </div></div>${sampleTag(d)}${updTag(d)}${chip()}</section>`; },
+  money: () => { const d = data(), r = CONFIG.rate_per_kwh; return `<section class="slide"><div class="eyebrow">Money the sun saved ${esc(CONFIG.client_short)}</div>
+      <h2>The sun doesn't send a bill.</h2>
+      <div class="money">
+        <div class="stat"><b>${usd(d.todayKwh*r)}</b><small>Saved today</small></div>
+        <div class="stat"><b>${usd(d.monthKwh*r)}</b><small>Saved this month</small></div>
+        <div class="stat hero"><b>${usd(d.totalKwh*r)}</b><small>Saved since the panels turned on</small></div>
+      </div>
+      <p class="sub" style="margin-top:4cqh">A full year of sunshine is worth about ${usd(CONFIG.system.annual_kwh*r)} in electricity here.</p>${sampleTag(d)}${chip()}</section>`; },
+  facts: () => `<section class="slide"><div class="eyebrow">Solar by the numbers</div>
+      <h2>What's on the roof</h2>
+      <div class="facts">${CONFIG.facts.map(f => `<div class="fact"><b>${esc(fill(f.big))}</b><span>${esc(fill(f.text))}</span></div>`).join("")}</div>${chip()}</section>`,
+  photo: () => { const p = CONFIG.photos[photoIdx++ % CONFIG.photos.length];
+      const img = p.portrait ? `<img class="bg" src="${p.src}" alt=""><img class="fit" src="${p.src}" alt="${esc(p.cap)}">` : `<img src="${p.src}" alt="${esc(p.cap)}">`;
+      return `<section class="slide s-photo">${img}<div class="cap">${esc(p.cap)}</div>${chip()}</section>`; },
+  jokes: () => { const n = CONFIG.jokes.length, pick = [0,1,2].map(i => CONFIG.jokes[(jokeIdx + i) % n]); jokeIdx = (jokeIdx + 3) % n;
+      return `<section class="slide s-jokes"><div class="eyebrow">${esc(CONFIG.jokes_title)}</div>
+      <div class="board">${pick.map(j => `<div class="note">${j.approved === false ? `<span class="ok">needs OK</span>` : ""}${esc(j.t)}${j.by ? `<small>${esc(j.by)}</small>` : ""}</div>`).join("")}</div></section>`; },
+  prices: () => `<section class="slide"><div class="eyebrow">Today at ${esc(CONFIG.client)}</div><h2>${esc(CONFIG.prices_title)}</h2>
+      <div class="menu">${CONFIG.prices.map(p => `<div class="row"><span>${esc(p.item)}</span><span class="lead"></span><b>${esc(p.price)}</b>${p.note ? `<em>${esc(p.note)}</em>` : ""}</div>`).join("")}</div>
+      <p class="sub" style="margin-top:3cqh">${esc(CONFIG.prices_footer || "")}</p></section>`,
+  gls: () => `<section class="slide s-gls"><div><img class="logo" src="img/logo_wide.png" alt="Great Lakes Solar">
+      <div class="eyebrow">Great Lakes Solar</div><h2>${esc(CONFIG.gls.headline)}</h2>
+      <div class="contact"><div><span>Call or text</span>${esc(CONFIG.gls.phone)}</div><div><span>Email</span>${esc(CONFIG.gls.email)}</div><div><span>Web</span>${esc(CONFIG.gls.web)}</div></div></div>
+      <div class="qrbox"><div id="qr"></div><p>Scan to see if solar fits you</p></div></section>`
+};
+/* slides with nothing to show drop out (no photos, fewer than 3 jokes, no prices) */
+const ORDER = CONFIG.order.filter(([k]) => BUILD[k] && !(k === "photo" && !CONFIG.photos.length) && !(k === "jokes" && CONFIG.jokes.length < 3) && !(k === "prices" && !CONFIG.prices.length));
+
+/* ---------- PLAYER ---------- */
+const stage = document.getElementById("stage");
+let i = -1, timer = null;
+function drawSun(){
+  const c = document.getElementById("sunc"); if (!c) return;
+  const d = data(), x = c.getContext("2d"), W = c.width, H = c.height, padL = 70, padB = 60, padT = 30;
+  const x0 = 5, x1 = 21, xs = h => padL + (h - x0) / (x1 - x0) * (W - padL - 20);
+  const yMax = Math.max(1, Math.ceil(d.peakKw / 2) * 2), ys = k => H - padB - k / yMax * (H - padB - padT);
+  x.clearRect(0,0,W,H); x.font = "26px Inter, Arial"; x.fillStyle = "#a9b8cc"; x.strokeStyle = "rgba(169,184,204,.18)"; x.lineWidth = 1;
+  for (let k = 0; k <= yMax; k += yMax / 2){ x.beginPath(); x.moveTo(padL, ys(k)); x.lineTo(W-20, ys(k)); x.stroke(); x.fillText(k + " kW", 0, ys(k) + 9); }
+  [6,9,12,15,18,21].forEach(h => x.fillText(h === 12 ? "noon" : (h % 12) + (h < 12 ? "am" : "pm"), xs(h) - 26, H - 16));
+  const curve = (to) => { x.beginPath(); x.moveTo(xs(d.rise), ys(0));
+    for (let h = d.rise; h <= to; h += 0.05){ x.lineTo(xs(h), ys(d.peakKw * Math.sin(Math.PI * (h - d.rise) / (d.set - d.rise)))); } };
+  curve(d.set); x.lineTo(xs(d.set), ys(0)); x.strokeStyle = "rgba(156,195,234,.45)"; x.setLineDash([8,8]); x.lineWidth = 3; x.stroke(); x.setLineDash([]);
+  const upto = Math.min(Math.max(d.hour, d.rise), d.set);
+  if (upto > d.rise){ curve(upto); x.lineTo(xs(upto), ys(0)); x.closePath();
+    const g = x.createLinearGradient(0, padT, 0, H - padB); g.addColorStop(0, "rgba(127,209,155,.75)"); g.addColorStop(1, "rgba(62,120,178,.15)");
+    x.fillStyle = g; x.fill();
+    if (d.nowKw > 0.05){ x.beginPath(); x.arc(xs(upto), ys(d.nowKw), 12, 0, 7); x.fillStyle = "#7fd19b"; x.fill(); } }
+}
+function show(n){
+  i = (n + ORDER.length) % ORDER.length;
+  const [kind, secs] = ORDER[i];
+  const old = stage.querySelector(".slide.on");
+  stage.insertAdjacentHTML("beforeend", BUILD[kind]());
+  const el = stage.querySelector(".slide:last-of-type");
+  stage.querySelector(".ticks")?.remove();
+  stage.insertAdjacentHTML("beforeend", `<div class="ticks ${kind==="gls"||kind==="jokes"?"light":""}">${ORDER.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>`);
+  requestAnimationFrame(() => { el.classList.add("on"); if (old){ old.classList.remove("on"); setTimeout(() => old.remove(), 1000); } });
+  if (kind === "live") drawSun();
+  if (kind === "gls" && window.QRCode) new QRCode(document.getElementById("qr"), { text: CONFIG.gls.qr, width: 512, height: 512, colorDark: "#172f56", colorLight: "#ffffff" });
+  clearTimeout(timer); timer = setTimeout(() => show(i + 1), secs * 1000);
+}
+stage.addEventListener("click", () => show(i + 1));
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === " ") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); });
+if (location.hash === "#tv") document.body.classList.add("tv");
+loadLive().then(() => show(0));
+setInterval(loadLive, 10 * 60 * 1000);           // new numbers every 10 minutes (the server writes them hourly)
+setInterval(async () => {                         // fresh page (photos, jokes, prices) every 6 hours, only if the host answers,
+  try { const r = await fetch("index.html?ts=" + Date.now(), { cache: "no-store" }); if (r.ok) location.reload(); } catch(e) {}  // so a Wi-Fi drop never leaves an error page
+}, 6 * 3600 * 1000);
+</script>
+</body>
+</html>
