@@ -1,8 +1,8 @@
 {
- "nowKw": 0.0,
- "todayKwh": 0.0,
- "monthKwh": 160.1,
- "totalKwh": 801.7,
- "updated": "2026-12-19T08:56:21-06:00",
+ "nowKw": 0.21,
+ "todayKwh": 0.1,
+ "monthKwh": 160.2,
+ "totalKwh": 801.8,
+ "updated": "2026-12-19T09:57:01-06:00",
  "source": "live"
 }
