@@ -108,6 +108,9 @@ if [ "$cmd" = auto ]; then  # on if now is inside shop hours on a shop day, else
   for p in "${parts[@]}"; do a=${p%-*}; b=${p#*-}; [ "$dow" -ge "$a" ] && [ "$dow" -le "$b" ] && inday=1; done
   if [ $inday = 1 ] && [ "$now" -ge "$on" ] && [ "$now" -lt "$off" ]; then cmd=on; else cmd=off; fi
 fi
+# Test window: for 8 hours after the first setup nothing switches the TV off by itself, so an evening test at home doesn't go dark
+H=$(cat /var/lib/gls/hold 2>/dev/null || echo 0)
+if [ "$cmd" = off ] && [ ! -t 0 ] && [ "$(date +%s)" -lt "$H" ]; then logger -t gls-tv "off skipped, test window"; echo "Test window: TV left on"; exit 0; fi
 ok=0
 for d in /dev/cec*; do
   [ -e "$d" ] || continue
